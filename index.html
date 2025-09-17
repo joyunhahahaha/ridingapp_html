@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>라이딩앱</title>
+    <link rel="stylesheet" href="css/reset.css">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        .header-wrap {
+            width: 100%;
+            position: sticky;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+        }
+
+        .header {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #121212;
+            padding: 20px 15px;
+
+        }
+
+        .main-wrap {
+            width: 100%;
+
+        }
+
+        .main {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 10px 0;
+            background-color: #000;
+        }
+
+        .tachymeter {
+            /* 최소~이상적~최대 크기: 필요시 값 조절 */
+            --size: clamp(300px, 85vw, 500px);
+            width: var(--size);
+            aspect-ratio: 1 / 1;
+            /* 정사각 비율 */
+            margin: 0 auto;
+            /* 가운데 */
+            position: relative;
+        }
+
+
+        .tachymeter_img {
+            width: 100%;
+            height: 100%;
+            background: center / contain no-repeat url('../img/timer.png');
+            position: relative;
+
+
+            /* 아래로 갈수록 투명해지는 마스크 */
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0) 100%);
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0) 100%);
+
+        }
+
+
+        .tachymeter .text {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -45%);
+            color: #fff;
+            text-align: center;
+        }
+
+        .tachymeter .text h2 {
+            font-size: 3rem;
+        }
+
+
+
+        .tachymeter .text h1 {
+            font-size: 4rem;
+        }
+
+        .tachymeter .text .h1_b {
+            font-size: 6rem;
+        }
+
+        .tachymeter .text .h2_b {
+            font-size: 4.5rem;
+        }
+
+        .tachymeter .text h3 {
+            font-size: 2.5rem;
+            font-weight: 100;
+            color: #939393;
+        }
+
+
+        .tachymeter .text h2,
+        .tachymeter .text h1,
+        .tachymeter .text h3 {
+            padding: 0.4rem 0;
+        }
+
+        .tachymeter_grid {
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: minmax(100px, auto);
+
+
+
+        }
+
+        .tachymeter_grid .cell {
+
+            padding: 0;
+            /* 요구사항 */
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #303030;
+            position: relative;
+
+        }
+
+        .tachymeter_grid .cell h1{
+            font-size: 2rem;
+        }
+
+        .tachymeter_grid .cell .text_1 {
+            position: absolute;
+            top: 7px;
+            left: 7px;
+            font-size: 0.8rem;
+            color: #939393;
+        }
+
+        .tachymeter_grid .cell .text_2 {
+            position: absolute;
+            bottom: 7px;
+            right: 7px;
+            font-size: 0.8rem;
+            color: #939393;
+        }
+
+        .tachymeter_grid .cell .cell_b {
+            font-size: 2.5rem;
+        }
+
+
+
+        .footer-wrap {
+            width: 100%;
+            position: sticky;
+            bottom: 0;
+            left: 0;
+            z-index: 9999;
+        }
+
+        .footer {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #000000;
+            padding: 10px 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            color: #fff;
+
+        }
+
+        .speedometer,
+        .map {
+            text-align: center;
+            font-size: 0.8rem;
+
+        }
+
+        .speed_text,
+        .map_text {
+            display: block;
+            padding-top: 0.3rem;
+        }
+
+        .metric {
+            display: inline-flex;
+            align-items: flex-end;
+            /* or baseline */
+            line-height: 1;
+            /* 폰트 메트릭 차이 최소화 */
+        }
+
+
+
+
+        @media (max-width: 460px) {
+            .tachymeter .text h2 {
+                font-size: 2rem;
+            }
+
+            .tachymeter .text h1 {
+                font-size: 3rem;
+            }
+
+            .tachymeter .text h3 {
+                font-size: 1.5rem;
+            }
+
+
+            .tachymeter .text h2,
+            .tachymeter .text h1,
+            .tachymeter .text h3 {
+                padding: 0.3rem 0;
+            }
+
+            .tachymeter .text .h1_b {
+                font-size: 4.5rem;
+            }
+
+            .tachymeter .text .h2_b {
+                font-size: 3rem;
+            }
+
+        }
+
+
+        @media (max-width: 380px) {
+            .tachymeter .text h2 {
+                font-size: 1.6rem;
+            }
+
+            .tachymeter .text h1 {
+                font-size: 2.6rem;
+            }
+
+            .tachymeter .text h3 {
+                font-size: 1.1rem;
+            }
+
+
+            .tachymeter .text h2,
+            .tachymeter .text h1,
+            .tachymeter .text h3 {
+                padding: 0.2rem 0;
+            }
+
+            .tachymeter .text .h1_b {
+                font-size: 4.1rem;
+            }
+
+            .tachymeter .text .h2_b {
+                font-size: 2.6rem;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header-wrap">
+        <div class="header"></div>
+    </div>
+
+    <div class="main-wrap">
+        <div class="main">
+            <div class="tachymeter">
+                <div class="tachymeter_img"></div>
+                <div class="text">
+                    <h2>12 :04</h2>
+                    <h1><span class="h1_b">0</span>.0</h1>
+                    <h3>km/h</h3>
+                    <h2><span class="h2_b">24</span>.58</h2>
+                    <h3>km</h3>
+                </div>
+            </div>
+            <div class="tachymeter_grid">
+                <div class="cell">
+                    <div class="text_1">평균 속도</div>
+                    <h1><span class="cell_b">15</span>.7</h1>
+                    <div class="text_2">km/h</div>
+                </div>
+                <div class="cell">
+                    <div class="text_1">최대 속도</div>
+                    <h1><span class="cell_b">30</span>.3</h1>
+                    <div class="text_2">km/h</div>
+                </div>
+                <div class="cell">
+                    <div class="text_1">총 거리</div>
+                    <h1><span class="cell_b">25</span></h1>
+                    <div class="text_2">km/h</div>
+                </div>
+                <div class="cell">
+                    <div class="text_1">고도</div>
+                    <h1><span class="cell_b">23</span></h1>
+                    <div class="text_2">m</div>
+                </div>
+                <div class="cell">
+                    <div class="text_1">평균 페이스</div>
+                    <h1><span class="cell_b">03</span>:49</h1>
+                    <div class="text_2">min/km</div>
+                </div>
+                <div class="cell">
+                    <div class="text_1">목적지</div>
+                    <h1><span class="cell_b">-</span></h1>
+                    <div class="text_2">km</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-wrap">
+        <div class="footer">
+            <div class="speedometer">
+                <i class="bi bi-speedometer2" style=" font-size:2rem;"></i>
+                <div class="speed_text">
+                    속도계
+                </div>
+            </div>
+            <div class="map">
+                <i class="bi bi-geo-alt" style=" font-size:2rem;"></i>
+                <div class="map_text">
+                    지도
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const speedometer = document.querySelector('.speedometer');
+        const map = document.querySelector('.map');
+
+        speedometer.addEventListener('click', () => {
+            console.log('클릭');
+            speedometer.style.color = "red";
+            map.style.color = "white";
+        });
+
+
+        map.addEventListener('click', () => {
+            map.style.color = "red";
+            speedometer.style.color = "white";
+        });
+
+
+    </script>
+
+</body>
+
+</html>
